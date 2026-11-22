@@ -1,6 +1,6 @@
 {
  "extName": {
-  "message": "VPN Leak Guard：WebRTC、DNS 與 IP 外洩測試"
+  "message": "VPN Leak Guard：WebRTC Leak Blocker，DNS 與 IP 外洩測試"
  },
  "extDesc": {
   "message": "一鍵免費測試 WebRTC、DNS 與 IP 外洩，並可封鎖 WebRTC 外洩、在 VPN 中斷時提醒。無需帳號。介面為英文。"
