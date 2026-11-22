@@ -93,6 +93,18 @@
     note: "Chrome exempts extension pages from WebRTC blocking: the full test on vpnsmith.com runs as a normal site."
   };
   const actRetest = { label: "Run the test again", run: () => runTest() };
+  // 1.0.11: most users see no leak, and the Proton link used to live only in the
+  // leak card (0 proton-vpn/leak clicks 17/10-21/11). On a clean result the card
+  // stays visible with a calmer title and its own pos for attribution.
+  function showFix(leak) {
+    $("fix-title").textContent = leak ? "Long-term fix" : "No VPN on this device yet?";
+    $("cta-vpn").href = leak ? links.protonvpn : links.protonvpnCalm;
+    $("cta-compare").textContent = leak
+      ? "Paid VPN or your own server: which one stops this leak"
+      : "Paid VPN or your own server: which one to pick";
+    $("fix").classList.toggle("calm", !leak);
+    $("fix").classList.remove("hidden");
+  }
 
   async function lookupIp() {
     try {
@@ -310,17 +322,17 @@
       setVerdict("is-bad", "Leak found", "DNS requests leave your VPN",
         "Your DNS resolver can log every site you open. A VPN with its own DNS and leak protection fixes it.",
         actCompare("Fix it: VPNs that stop DNS leaks"));
-      $("fix").classList.remove("hidden");
+      showFix(true);
     } else if (!blocking && (leaked.length || homeLeak)) {
       setVerdict("is-bad", "Leak found", "WebRTC reveals another IP",
         "Websites can read an address your VPN is supposed to hide. Blocking it takes one click.",
         actBlock);
-      $("fix").classList.remove("hidden");
+      showFix(true);
     } else if (homeExposed) {
       setVerdict("is-bad", "Leak found", "Your home IP is visible",
         "Your public IP equals the home IP you saved: your VPN is off or dropped. Connect it, then re-test.",
         actCompare("No VPN yet? Compare the options"));
-      $("fix").classList.remove("hidden");
+      showFix(true);
     } else if (!info) {
       setVerdict("is-warn", "Check needed", "Could not read your public IP",
         "The WebRTC part ran, but without a public IP the comparison is partial.",
@@ -329,18 +341,22 @@
       setVerdict("is-ok", "No leak found by these tests", "WebRTC blocked on websites",
         "Chrome restricts WebRTC to the proxied route on every site. Keep it on while you use a VPN.",
         actConfirm);
+      showFix(false);
     } else if (pub.length === 0) {
       setVerdict("is-ok", "No leak found by these tests", "No WebRTC leak",
         "No public address came back through WebRTC. Blocking is still recommended on a VPN.",
         actBlock);
+      showFix(false);
     } else if (!homeIp) {
       setVerdict("is-warn", "Check needed", "Is this IP your VPN or your home?",
         "WebRTC shows the same address as your public IP. Fine on a VPN. If the VPN is off right now, save this IP as home in Settings so the guard can tell them apart.",
         actBlock);
+      showFix(false);
     } else {
       setVerdict("is-ok", "No leak found by these tests", "No WebRTC leak",
         "WebRTC only shows your VPN address, and it is not your home IP.",
         actConfirm);
+      showFix(false);
     }
     $("verdict-block").textContent = blocking ? "WebRTC blocking: on" : "WebRTC blocking: off";
     $("verdict-block").className = "verdict-block " + (blocking ? "on" : "off");

@@ -3,7 +3,7 @@
 // never to the partner directly, so attribution stays measurable per source.
 const VLG = {
   // 1.0.2: 100 % free, no payment code at all. Revenue comes only from the
-  // disclosed affiliate links below, shown when a leak is detected.
+  // disclosed affiliate links below, shown in the result card.
   SRC: "ext-leak-guard",
   IP_API: "https://ipwho.is/",
   IP_API_FALLBACK: "https://api.ipify.org?format=json",
@@ -27,6 +27,8 @@ const VLG = {
     compare:
       "https://www.vpnsmith.com/en/blog/self-hosted-vpn-vs-paid-vpn-2026?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard&utm_content=leak-compare",
     protonvpn: "https://www.vpnsmith.com/go/proton-vpn?src=ext-leak-guard&pos=leak",
+    // 1.0.11: same offer, shown on a clean result (no leak found).
+    protonvpnCalm: "https://www.vpnsmith.com/go/proton-vpn?src=ext-leak-guard&pos=noleak",
     contabo: "https://www.vpnsmith.com/go/contabo-vps-2y?src=ext-leak-guard&pos=selfhost",
     site: "https://www.vpnsmith.com/?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard",
     // 1.0.4: opened once, on first install only (never on update). The popup cannot
