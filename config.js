@@ -1,6 +1,8 @@
 // Single place for every outbound link and identifier.
-// Affiliate links go through vpnsmith.com/go/<slug> (302 + server-side click log),
-// never to the partner directly, so attribution stays measurable per source.
+// 1.0.13: affiliate links go straight to the partner tracking URL with our sub-ids
+// (Proton aff_sub2/aff_sub3, CJ sid). Since 18/11 vpnsmith.com/go/<slug> shows a
+// "Continue" gate to any visitor without its click cookie, which is every popup user:
+// one extra click and no server log. The partner dashboards count these sub-ids.
 const VLG = {
   // 1.0.2: 100 % free, no payment code at all. Revenue comes only from the
   // disclosed affiliate links below, shown in the result card.
@@ -26,10 +28,10 @@ const VLG = {
       "https://www.vpnsmith.com/en/tools/wireguard-config-generator?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard",
     compare:
       "https://www.vpnsmith.com/en/blog/self-hosted-vpn-vs-paid-vpn-2026?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard&utm_content=leak-compare",
-    protonvpn: "https://www.vpnsmith.com/go/proton-vpn?src=ext-leak-guard&pos=leak",
+    protonvpn: "https://go.getproton.me/aff_c?offer_id=26&aff_id=18294&aff_sub=vpnsmith&aff_sub2=ext-leak-guard&aff_sub3=popup-leak",
     // 1.0.11: same offer, shown on a clean result (no leak found).
-    protonvpnCalm: "https://www.vpnsmith.com/go/proton-vpn?src=ext-leak-guard&pos=noleak",
-    contabo: "https://www.vpnsmith.com/go/contabo-vps-2y?src=ext-leak-guard&pos=selfhost",
+    protonvpnCalm: "https://go.getproton.me/aff_c?offer_id=26&aff_id=18294&aff_sub=vpnsmith&aff_sub2=ext-leak-guard&aff_sub3=popup-noleak",
+    contabo: "https://www.tkqlhce.com/click-101772413-12454592?sid=ext-leak-guard-selfhost",
     site: "https://www.vpnsmith.com/?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard",
     // 1.0.4: opened once, on first install only (never on update). The popup cannot
     // prove a WebRTC block (Chrome exempts extension pages), so the first step is
