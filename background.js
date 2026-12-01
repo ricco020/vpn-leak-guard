@@ -19,7 +19,23 @@ async function getPublicIp() {
 }
 
 async function isPaid() {
-  return true; // everything is free since 1.0.2
+  // 1.0.15: Pro = license key verified against pay.hostpilote.com (result cached 6 h;
+  // offline keeps the last known state). The key is stored locally only, never sent
+  // anywhere else.
+  const { license = null, paidOk = false, paidCheckedAt = 0 } = await chrome.storage.local.get([
+    "license", "paidOk", "paidCheckedAt"
+  ]);
+  if (!license) return false;
+  if (paidOk && Date.now() - paidCheckedAt < 6 * 3600 * 1000) return true;
+  try {
+    const r = await fetch(VLG.links.verify + encodeURIComponent(license), { cache: "no-store" });
+    const j = await r.json();
+    const ok = !!(j && j.ok);
+    await chrome.storage.local.set({ paidOk: ok, paidCheckedAt: Date.now() });
+    return ok;
+  } catch (e) {
+    return paidOk;
+  }
 }
 
 async function applyWatchState() {

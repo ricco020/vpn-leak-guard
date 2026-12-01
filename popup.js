@@ -407,16 +407,51 @@
     runTest();
   });
 
-  // VPN drop alerts (free)
+  // VPN drop alerts: Pro since 1.0.15 (license key verified against pay.hostpilote.com).
   async function refreshPro() {
-    const { watchEnabled = false, homeIp = null } = await chrome.storage.local.get(["watchEnabled", "homeIp"]);
-    $("watch-toggle").checked = !!watchEnabled;
-    $("pro-text").textContent = homeIp
-      ? "Background check every 2 minutes. You get a notification if your public IP falls back to your home IP."
-      : "Save your home IP above first: the alert compares against it.";
+    const { watchEnabled = false, homeIp = null, license = null, paidOk = false } =
+      await chrome.storage.local.get(["watchEnabled", "homeIp", "license", "paidOk"]);
+    const paid = !!(license && paidOk);
+    $("pro-badge").textContent = paid ? "PRO" : "FREE";
+    $("pro-badge").classList.toggle("active", paid);
+    $("cta-pro").classList.toggle("hidden", paid);
+    $("license-row").classList.toggle("hidden", paid);
+    $("watch-toggle").checked = !!watchEnabled && paid;
+    $("pro-text").textContent = paid
+      ? (homeIp
+        ? "Background check every 2 minutes. You get a notification if your public IP falls back to your home IP."
+        : "Save your home IP above first: the alert compares against it.")
+      : "Pro: background check every 2 minutes with a desktop alert the moment your VPN drops. 4.99 EUR/month, cancel anytime.";
   }
   $("watch-toggle").addEventListener("change", async (ev) => {
+    const { license = null, paidOk = false, watchEnabled = false } =
+      await chrome.storage.local.get(["license", "paidOk", "watchEnabled"]);
+    if (!(license && paidOk)) {
+      ev.target.checked = !!watchEnabled;
+      chrome.tabs.create({ url: VLG.links.pro });
+      return;
+    }
     await chrome.storage.local.set({ watchEnabled: ev.target.checked });
+  });
+  $("cta-pro").href = VLG.links.pro;
+  $("license-save").addEventListener("click", async () => {
+    const key = $("license-input").value.trim().toUpperCase();
+    const msg = $("license-msg");
+    if (!key) { msg.textContent = "Paste the license key shown after payment."; return; }
+    msg.textContent = "Checking...";
+    try {
+      const r = await fetch(VLG.links.verify + encodeURIComponent(key), { cache: "no-store" });
+      const j = await r.json();
+      if (j && j.ok) {
+        await chrome.storage.local.set({ license: key, paidOk: true, paidCheckedAt: Date.now() });
+        msg.textContent = "Pro active. Thank you.";
+        await refreshPro();
+      } else {
+        msg.textContent = "Key not recognized yet (payment still processing?) - or check the key.";
+      }
+    } catch (e) {
+      msg.textContent = "Could not reach the license server. Try again.";
+    }
   });
 
   $("rerun").addEventListener("click", runTest);

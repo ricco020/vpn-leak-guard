@@ -49,7 +49,12 @@ const VLG = {
       "https://www.vpnsmith.com/en/blog/black-friday-vpn-deals-2026?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard&utm_content=bf2026",
     // 1.0.7: review page of this item, offered from the 3rd popup opening, once.
     review: "https://chromewebstore.google.com/detail/dlpikagegmmcphbaalmcedldgpnononn/reviews",
-    privacy: "https://github.com/ricco020/vpn-leak-guard/blob/main/PRIVACY.md"
+    privacy: "https://github.com/ricco020/vpn-leak-guard/blob/main/PRIVACY.md",
+    // 1.0.15: freemium Pro (VPN drop watch). Payment happens only on our pay page
+    // (Stripe Checkout created server-side); the popup just opens it and verifies the
+    // license key against /api/verify (CORS open, no host permission needed).
+    pro: "https://pay.hostpilote.com/vpn-leak-guard?src=ext-leak-guard-pro",
+    verify: "https://pay.hostpilote.com/api/verify?key="
   }
 };
 if (typeof globalThis !== "undefined") globalThis.VLG = VLG;

@@ -197,3 +197,7 @@ details .row { border: 0; border-top: 1px solid var(--line); border-radius: 0; b
 
 #row-dns.needs-perm { cursor: pointer; outline: 1px dashed #5b6b85; outline-offset: 2px; border-radius: 8px; }
 #row-dns.needs-perm .row-main { text-decoration: underline; }
+.license-row{display:flex;gap:6px;margin-top:8px}
+.license-row.hidden{display:none}
+.license-row input{flex:1;min-width:0;background:#0f1420;border:1px solid #2a3450;border-radius:8px;color:#e8ecf4;padding:8px;font-size:12px}
+#license-msg{margin-top:6px}

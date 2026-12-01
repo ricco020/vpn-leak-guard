@@ -5,7 +5,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 version = json.load(open(root / "manifest.json"))["version"]
 dist = root / "dist"; dist.mkdir(exist_ok=True)
 out = dist / f"vpn-leak-guard-{version}.zip"
-skip_dirs = {".git", "dist", "store", "tools", "node_modules"}
+skip_dirs = {".git", "dist", "store", "tools", "server", "node_modules"}
 skip_files = {"README.md", "PRIVACY.md", ".gitignore", "icon-1024.png"}
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     for p in root.rglob("*"):
