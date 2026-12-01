@@ -1,6 +1,6 @@
 # VPN Leak Guard: WebRTC & IP Leak Test (Chrome extension)
 
-**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/dlpikagegmmcphbaalmcedldgpnononn?utm_source=github&utm_medium=readme&utm_campaign=vpn-leak-guard)** (free, version 1.0.8, store listing in 19 languages, interface in English).
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/dlpikagegmmcphbaalmcedldgpnononn?utm_source=github&utm_medium=readme&utm_campaign=vpn-leak-guard)** (free core, version 1.0.15, store listing in 19 languages, interface in English).
 
 Prefer to test without installing anything? Run the same IP, WebRTC and DNS checks in the page: [IP, WebRTC and DNS leak test on vpnsmith.com](https://www.vpnsmith.com/en/tools/ip-leak-test?src=github&ref=gh-vpn-leak-guard).
 
@@ -12,10 +12,10 @@ One click tells you whether your VPN really hides your IP:
 - **Block WebRTC leaks** toggle (sets Chrome's `webRTCIPHandlingPolicy` to `disable_non_proxied_udp`).
 - **Home IP**: save your real IP once, and the guard can prove the VPN hides it.
 - **DNS leak test** (since 1.0.2): lists the DNS resolvers your browser really uses, through the public bash.ws test, and flags resolvers outside your VPN.
-- **VPN drop alerts** (free): background check, desktop notification when the public IP falls back to the home IP.
-- 100 % free since 1.0.2: no account, no paid tier. When a leak is found, the popup links to the vpnsmith.com VPN comparison (affiliate links, disclosed).
+- **VPN drop alerts**: background check, desktop notification when the public IP falls back to the home IP. Continuous watching is the **Pro** feature, [4.99 EUR/month on pay.hostpilote.com](https://pay.hostpilote.com/vpn-leak-guard?src=gh-readme-pro) (Stripe, cancel anytime); the leak test and the one-click WebRTC block stay free.
+- When a leak is found, the popup links to the vpnsmith.com VPN comparison (affiliate links, disclosed).
 
-Built by the team behind [vpnsmith.com](https://www.vpnsmith.com?src=github&ref=gh-vpn-leak-guard). No analytics, no servers. See [PRIVACY.md](PRIVACY.md).
+Built by the team behind [vpnsmith.com](https://www.vpnsmith.com?src=github&ref=gh-vpn-leak-guard). No analytics; the free version sends nothing anywhere, and a Pro licence key is only verified against pay.hostpilote.com. See [PRIVACY.md](PRIVACY.md).
 
 ## Load it unpacked
 
