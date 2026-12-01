@@ -417,6 +417,7 @@
     $("pro-badge").textContent = paid ? "PRO" : "FREE";
     $("pro-badge").classList.toggle("active", paid);
     $("cta-pro").classList.toggle("hidden", paid);
+    $("cta-pro-fix").classList.toggle("hidden", paid);
     $("link-pro").classList.toggle("hidden", paid);
     $("license-row").classList.toggle("hidden", paid);
     $("watch-toggle").checked = !!watchEnabled && paid;
@@ -437,6 +438,7 @@
     await chrome.storage.local.set({ watchEnabled: ev.target.checked });
   });
   $("cta-pro").href = VLG.links.pro;
+  $("cta-pro-fix").href = VLG.links.proFix;
   $("license-save").addEventListener("click", async () => {
     const key = $("license-input").value.trim().toUpperCase();
     const msg = $("license-msg");

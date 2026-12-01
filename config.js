@@ -56,6 +56,8 @@ const VLG = {
     pro: "https://pay.hostpilote.com/vpn-leak-guard?src=ext-leak-guard-pro",
     // 1.0.16: same pay page from the popup footer (always visible), own src.
     proPopup: "https://pay.hostpilote.com/vpn-leak-guard?src=ext-leak-guard-popup",
+    // 1.0.17: same pay page from the result card (visible on every clean test), own src.
+    proFix: "https://pay.hostpilote.com/vpn-leak-guard?src=ext-leak-guard-popup-fix",
     verify: "https://pay.hostpilote.com/api/verify?key="
   }
 };
