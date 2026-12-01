@@ -8,6 +8,8 @@
   $("link-full").href = links.fullTest;
   $("link-wg").href = links.wireguard;
   $("link-privacy").href = links.privacy;
+  // 1.0.16: Pro CTA in the footer, always visible (hidden once paid, see refreshPro).
+  $("link-pro").href = links.proPopup;
   // Seasonal link: visible through SEASON_UNTIL (local date, inclusive), independent of the test result.
   (function () {
     const end = new Date(VLG.SEASON_UNTIL + "T23:59:59");
@@ -415,6 +417,7 @@
     $("pro-badge").textContent = paid ? "PRO" : "FREE";
     $("pro-badge").classList.toggle("active", paid);
     $("cta-pro").classList.toggle("hidden", paid);
+    $("link-pro").classList.toggle("hidden", paid);
     $("license-row").classList.toggle("hidden", paid);
     $("watch-toggle").checked = !!watchEnabled && paid;
     $("pro-text").textContent = paid

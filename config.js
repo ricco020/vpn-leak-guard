@@ -54,6 +54,8 @@ const VLG = {
     // (Stripe Checkout created server-side); the popup just opens it and verifies the
     // license key against /api/verify (CORS open, no host permission needed).
     pro: "https://pay.hostpilote.com/vpn-leak-guard?src=ext-leak-guard-pro",
+    // 1.0.16: same pay page from the popup footer (always visible), own src.
+    proPopup: "https://pay.hostpilote.com/vpn-leak-guard?src=ext-leak-guard-popup",
     verify: "https://pay.hostpilote.com/api/verify?key="
   }
 };
