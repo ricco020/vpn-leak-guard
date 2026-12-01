@@ -32,6 +32,15 @@ function licenseSecret() {
 }
 const SECRET = licenseSecret();
 
+function indexNowKey() {
+  const f = path.join(DATA, "indexnow-key.txt");
+  try { return fs.readFileSync(f, "utf8").trim(); } catch (e) {}
+  const k = crypto.randomBytes(16).toString("hex");
+  fs.writeFileSync(f, k, { mode: 0o644 });
+  return k;
+}
+const INDEXNOW_KEY = indexNowKey();
+
 function stripe(method, pathName, params) {
   return new Promise((resolve, reject) => {
     const body = params
@@ -91,6 +100,7 @@ const ACTIVE = new Set(["active", "trialing", "past_due"]);
 const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>VPN Leak Guard Pro - VPN drop alerts</title>
+<meta name="description" content="VPN Leak Guard Pro: background VPN drop alerts for the Chrome extension, 4.99 EUR/month, cancel anytime. The WebRTC/DNS/IP leak test stays free."/>
 <style>
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#e8ecf4;display:flex;justify-content:center;padding:32px 16px}
 .card{max-width:520px;background:#171e2e;border:1px solid #2a3450;border-radius:14px;padding:28px}
@@ -221,6 +231,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (p === "/ok") return send(res, 200, OK_PAGE);
+    if (p === "/robots.txt") return send(res, 200, "User-agent: *\nAllow: /\n", "text/plain", true);
+    if (p === "/" + INDEXNOW_KEY + ".txt") return send(res, 200, INDEXNOW_KEY, "text/plain", true);
     if (p === "/" || p === "/vpn-leak-guard") return send(res, 200, PAGE);
     return send(res, 404, "not found", "text/plain", true);
   } catch (e) {
