@@ -19,8 +19,10 @@ const VLG = {
   WATCH_MINUTES_DEFAULT: 2,
   // Review invite: shown from this popup opening on, until clicked or closed.
   RATE_AFTER_OPENS: 3,
-  // Last day (local time, inclusive) the Black Friday link is shown.
-  SEASON_UNTIL: "2026-12-02",
+  // Last day (local time, inclusive) the seasonal link is shown.
+  // 1.0.14: the Black Friday / Cyber Monday offers ended 30/11/2026, so the
+  // seasonal card is never shown again from 01/12 on (date check below).
+  SEASON_UNTIL: "2026-11-30",
   links: {
     fullTest:
       "https://www.vpnsmith.com/en/tools/ip-leak-test?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard",
