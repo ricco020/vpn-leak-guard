@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>VPN Leak Guard - welcome</title>
+  <link rel="stylesheet" href="popup.css" />
+  <style>
+    body { width: auto; min-height: 100vh; display: flex; justify-content: center; }
+    .panel { width: 100%; max-width: 640px; min-height: 100vh; padding: 28px 26px 20px; }
+    .onb-title { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; margin: 14px 0 6px; letter-spacing: -0.01em; }
+    .onb-text { color: #c3cbd8; margin: 0 0 18px; max-width: 52ch; }
+    .onb-actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-bottom: 18px; }
+    .onb-actions .primary { font-size: 13px; padding: 10px 16px; text-decoration: none; }
+    .fix-link { display: block; }
+    .onb-note { color: var(--muted); font-size: 12px; max-width: 60ch; }
+    .onb-foot { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; }
+    .onb-foot a { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <header class="head">
+      <div class="brand">
+        <img src="icons/icon-32.png" width="26" height="26" alt="" />
+        <span class="brand-name">VPN LEAK GUARD</span>
+      </div>
+      <span class="pro-badge active" id="onb-badge">FREE</span>
+    </header>
+
+    <h1 class="onb-title">One-click leak test for your connection</h1>
+    <p class="onb-text">
+      Click the toolbar icon any time to check your public IP, WebRTC, DNS resolvers and
+      timezone. The extension can also block WebRTC leaks from settings.
+    </p>
+
+    <div class="onb-actions">
+      <a id="onb-test" class="primary" target="_blank" rel="noopener" href="#">Run the full leak test</a>
+      <a class="fix-link" id="onb-pro" target="_blank" rel="noopener" href="#">Go Pro: background VPN drop alerts, 4.99 EUR/month</a>
+      <a class="fix-link" id="onb-proton" target="_blank" rel="noopener" href="#">Proton VPN: full-device app with a kill switch</a>
+      <a class="fix-link" id="onb-contabo" target="_blank" rel="noopener" href="#">Self-host instead: a VPS with WireGuard, from 4 EUR/month</a>
+    </div>
+
+    <p class="onb-note">
+      The Proton VPN and VPS links are affiliate links: we may earn a commission if you
+      subscribe. The Go Pro link is our own paid feature, paid on pay.hostpilote.com.
+      The extension itself sends no data anywhere; tests run against public APIs only.
+    </p>
+
+    <footer class="onb-foot">
+      <a id="onb-full" target="_blank" rel="noopener" href="#">Full leak test on vpnsmith.com</a>
+      <a id="onb-wg" target="_blank" rel="noopener" href="#">WireGuard generator</a>
+      <a id="onb-privacy" target="_blank" rel="noopener" href="#">Privacy</a>
+    </footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="onboarding.js"></script>
+</body>
+</html>

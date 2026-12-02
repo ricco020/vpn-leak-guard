@@ -58,6 +58,11 @@ const VLG = {
     proPopup: "https://pay.hostpilote.com/vpn-leak-guard?src=ext-leak-guard-popup",
     // 1.0.17: same pay page from the result card (visible on every clean test), own src.
     proFix: "https://pay.hostpilote.com/vpn-leak-guard?src=ext-leak-guard-popup-fix",
+    // 1.0.18: onboarding tab opened once on install (local page, no tracking call).
+    proOnboarding: "https://pay.hostpilote.com/vpn-leak-guard?src=ext-leak-guard-onboarding",
+    protonOnboarding:
+      "https://go.getproton.me/aff_c?offer_id=26&aff_id=18294&aff_sub=vpnsmith&aff_sub2=ext-leak-guard&aff_sub3=onboarding",
+    contaboOnboarding: "https://www.tkqlhce.com/click-101772413-12454592?sid=ext-leak-guard-onboard",
     verify: "https://pay.hostpilote.com/api/verify?key="
   }
 };

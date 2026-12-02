@@ -51,7 +51,9 @@ async function applyWatchState() {
 chrome.runtime.onInstalled.addListener((details) => {
   applyWatchState();
   if (details && details.reason === "install") {
-    chrome.tabs.create({ url: VLG.links.welcome });
+    // 1.0.18: local onboarding tab (no data sent). It carries the full-test link
+    // (utm_content=welcome), the Pro pay page and the affiliate links.
+    chrome.tabs.create({ url: chrome.runtime.getURL("onboarding.html") });
   }
 });
 // Fixed URL, set at every service worker start (cheap, idempotent).
