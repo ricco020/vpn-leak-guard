@@ -17,8 +17,6 @@ const VLG = {
     { urls: "stun:stun.cloudflare.com:3478" }
   ],
   WATCH_MINUTES_DEFAULT: 2,
-  // Review invite: shown from this popup opening on, until clicked or closed.
-  RATE_AFTER_OPENS: 3,
   // Last day (local time, inclusive) the seasonal link is shown.
   // 1.0.14: the Black Friday / Cyber Monday offers ended 30/11/2026, so the
   // seasonal card is never shown again from 01/12 on (date check below).
@@ -47,8 +45,6 @@ const VLG = {
     // by the date check in popup.js (no update needed to remove it).
     season:
       "https://www.vpnsmith.com/en/blog/black-friday-vpn-deals-2026?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard&utm_content=bf2026",
-    // 1.0.7: review page of this item, offered from the 3rd popup opening, once.
-    review: "https://chromewebstore.google.com/detail/dlpikagegmmcphbaalmcedldgpnononn/reviews",
     privacy: "https://github.com/ricco020/vpn-leak-guard/blob/main/PRIVACY.md",
     // 1.0.15: freemium Pro (VPN drop watch). Payment happens only on our pay page
     // (Stripe Checkout created server-side); the popup just opens it and verifies the
