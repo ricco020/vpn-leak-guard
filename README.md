@@ -1,6 +1,6 @@
 # VPN Leak Guard: WebRTC & IP Leak Test (Chrome extension)
 
-**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/dlpikagegmmcphbaalmcedldgpnononn?utm_source=github&utm_medium=readme&utm_campaign=vpn-leak-guard)** (free core, version 1.0.15, store listing in 19 languages, interface in English).
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/dlpikagegmmcphbaalmcedldgpnononn?utm_source=github&utm_medium=readme&utm_campaign=vpn-leak-guard)** (free core, store listing in 19 languages, interface in English).
 
 Prefer to test without installing anything? Run the same IP, WebRTC and DNS checks in the page: [IP, WebRTC and DNS leak test on vpnsmith.com](https://www.vpnsmith.com/en/tools/ip-leak-test?src=github&ref=gh-vpn-leak-guard).
 
@@ -15,7 +15,9 @@ One click tells you whether your VPN really hides your IP:
 - **VPN drop alerts**: background check, desktop notification when the public IP falls back to the home IP. Continuous watching is the **Pro** feature, [4.99 EUR/month on pay.hostpilote.com](https://pay.hostpilote.com/vpn-leak-guard?src=gh-readme-pro) (Stripe, cancel anytime); the leak test and the one-click WebRTC block stay free.
 - When a leak is found, the popup links to the vpnsmith.com VPN comparison (affiliate links, disclosed).
 
-Built by the team behind [vpnsmith.com](https://www.vpnsmith.com?src=github&ref=gh-vpn-leak-guard). No analytics; the free version sends nothing anywhere, and a Pro licence key is only verified against pay.hostpilote.com. See [PRIVACY.md](PRIVACY.md).
+Running your own WireGuard server? Our [WireGuard configuration pack](https://packs.vpnsmith.com/wireguard-config-pack?src=ext-readme-wireguard-pack) contains seven commented templates, including a Linux kill switch and an MTU example. It costs 4.90 EUR once.
+
+Built by the team behind [vpnsmith.com](https://www.vpnsmith.com?src=github&ref=gh-vpn-leak-guard). IP and WebRTC checks contact third-party services; the optional DNS test contacts bash.ws. A Pro licence key is verified against pay.hostpilote.com. See [PRIVACY.md](PRIVACY.md).
 
 ## Load it unpacked
 
