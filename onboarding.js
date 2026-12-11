@@ -8,4 +8,5 @@
   $("onb-pro").href = VLG.links.proOnboarding;
   $("onb-proton").href = VLG.links.protonOnboarding;
   $("onb-contabo").href = VLG.links.contaboOnboarding;
+  $("onb-pack").href = VLG.links.packOnboarding;
 })();

@@ -7,6 +7,7 @@
   $("cta-compare").href = links.compare;
   $("link-full").href = links.fullTest;
   $("link-wg").href = links.wireguard;
+  $("link-pack").href = links.packPopup;
   $("link-privacy").href = links.privacy;
   // 1.0.16: Pro CTA in the footer, always visible (hidden once paid, see refreshPro).
   $("link-pro").href = links.proPopup;
