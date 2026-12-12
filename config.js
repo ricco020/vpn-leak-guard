@@ -63,7 +63,19 @@ const VLG = {
     // for users who run or plan their own WireGuard server. Own src per placement.
     packOnboarding: "https://packs.vpnsmith.com/wireguard-config-pack?src=ext-leak-guard-onboard-pack",
     packPopup: "https://packs.vpnsmith.com/wireguard-config-pack?src=ext-leak-guard-popup-pack",
+    // 1.0.23: browsers in Chinese, Russian or Persian (countries where WireGuard is
+    // blocked or throttled by DPI) get the VLESS + REALITY pack instead, our only
+    // pack with paid sales, page served in their language (hl). Own src per placement.
+    realityPopup: "https://packs.vpnsmith.com/vless-reality-config-pack?src=ext-leak-guard-popup-reality",
+    realityOnboarding: "https://packs.vpnsmith.com/vless-reality-config-pack?src=ext-leak-guard-onboard-reality",
     verify: "https://pay.hostpilote.com/api/verify?key="
   }
+};
+// UI language that should see the REALITY pack (zh, ru, fa), or "" otherwise.
+VLG.realityLang = function () {
+  let l = "";
+  try { l = (chrome.i18n.getUILanguage() || "").toLowerCase(); } catch (e) {}
+  const base = l.split(/[-_]/)[0];
+  return ["zh", "ru", "fa"].indexOf(base) >= 0 ? base : "";
 };
 if (typeof globalThis !== "undefined") globalThis.VLG = VLG;

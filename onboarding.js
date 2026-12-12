@@ -9,4 +9,12 @@
   $("onb-proton").href = VLG.links.protonOnboarding;
   $("onb-contabo").href = VLG.links.contaboOnboarding;
   $("onb-pack").href = VLG.links.packOnboarding;
+  // 1.0.23: REALITY pack for zh/ru/fa browsers (WireGuard is blocked there).
+  (function () {
+    const rl = VLG.realityLang();
+    if (!rl) return;
+    const a = $("onb-pack");
+    a.href = VLG.links.realityOnboarding + "&hl=" + rl;
+    a.textContent = "WireGuard blocked where you are? Tested VLESS + REALITY configs for Xray and sing-box, 4.90 EUR once";
+  })();
 })();

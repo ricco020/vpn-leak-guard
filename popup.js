@@ -8,6 +8,15 @@
   $("link-full").href = links.fullTest;
   $("link-wg").href = links.wireguard;
   $("link-pack").href = links.packPopup;
+  // 1.0.23: REALITY pack for zh/ru/fa browsers (WireGuard is blocked there).
+  (function () {
+    const rl = VLG.realityLang();
+    if (!rl) return;
+    const a = $("link-pack");
+    a.href = links.realityPopup + "&hl=" + rl;
+    a.textContent = "REALITY pack";
+    a.title = "Tested VLESS + REALITY configs for Xray and sing-box on your own server, 4.90 EUR once";
+  })();
   $("link-privacy").href = links.privacy;
   // 1.0.16: Pro CTA in the footer, always visible (hidden once paid, see refreshPro).
   $("link-pro").href = links.proPopup;
