@@ -197,7 +197,7 @@ const server = http.createServer(async (req, res) => {
       const r = await stripe("GET", "/v1/checkout/sessions/" + encodeURIComponent(sid) + "?expand[]=subscription", null);
       if (r.status !== 200) return send(res, 200, JSON.stringify({ paid: false }), "application/json", true);
       const s = r.json;
-      const paid = s.payment_status === "paid" || s.status === "complete";
+      const paid = s.status === "complete" && s.payment_status === "paid" && s.mode === "subscription" && s.metadata && s.metadata.produit === "vpn-leak-guard-pro";
       if (!paid) return send(res, 200, JSON.stringify({ paid: false }), "application/json", true);
       const email = (s.customer_details && s.customer_details.email) || s.customer_email || "";
       if (!email) return send(res, 200, JSON.stringify({ paid: true, error: "no email on session" }), "application/json", true);
@@ -210,24 +210,9 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (p === "/api/checkout" && req.method === "POST") {
-      let body = "";
-      req.on("data", (c) => (body += c));
-      await new Promise((r) => req.on("end", r));
-      let src = "direct";
-      try { src = (JSON.parse(body || "{}").src || "direct").slice(0, 80); } catch (e) {}
-      if (!PRICE_ID || !KEY) return send(res, 500, JSON.stringify({ error: "server not configured" }), "application/json", true);
-      const r = await stripe("POST", "/v1/checkout/sessions", {
-        mode: "subscription",
-        "line_items[0][price]": PRICE_ID,
-        "line_items[0][quantity]": "1",
-        success_url: BASE_URL + "/ok?session_id={CHECKOUT_SESSION_ID}",
-        cancel_url: BASE_URL + "/vpn-leak-guard?src=" + encodeURIComponent(src),
-        "metadata[src]": src,
-        "metadata[produit]": "vpn-leak-guard-pro",
-        "subscription_data[metadata][src]": src
-      });
-      if (r.status !== 200 || !r.json.url) return send(res, 500, JSON.stringify({ error: (r.json && r.json.error && r.json.error.message) || "stripe error" }), "application/json", true);
-      return send(res, 200, JSON.stringify({ url: r.json.url }), "application/json", true);
+      // Do not charge new customers while subscription verification is unavailable.
+      return send(res, 503, JSON.stringify({ error: "Pro subscriptions are temporarily unavailable. The free extension remains available." }), "application/json", true);
+
     }
 
     if (p === "/ok") return send(res, 200, OK_PAGE);
