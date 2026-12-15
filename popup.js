@@ -447,6 +447,8 @@
         await chrome.storage.local.set({ license: key, paidOk: true, paidCheckedAt: Date.now() });
         msg.textContent = "Pro active. Thank you.";
         await refreshPro();
+      } else if (j && j.unavailable) {
+        msg.textContent = "License check is temporarily unavailable. Try again later.";
       } else {
         msg.textContent = "Key not recognized yet (payment still processing?) - or check the key.";
       }

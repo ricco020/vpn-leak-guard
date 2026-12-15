@@ -30,6 +30,8 @@ async function isPaid() {
   try {
     const r = await fetch(VLG.links.verify + encodeURIComponent(license), { cache: "no-store" });
     const j = await r.json();
+    // Server could not verify (Stripe unreadable): keep the last known state, never revoke on that.
+    if (j && j.unavailable) return paidOk;
     const ok = !!(j && j.ok);
     await chrome.storage.local.set({ paidOk: ok, paidCheckedAt: Date.now() });
     return ok;

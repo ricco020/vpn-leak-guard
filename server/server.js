@@ -84,18 +84,11 @@ function makeLicense(email) {
   return "VLG-" + crypto.createHmac("sha256", SECRET).update(String(email).toLowerCase().trim()).digest("hex").slice(0, 20).toUpperCase();
 }
 
-const subCache = new Map(); // subId -> {at, status}
-async function subStatus(subId) {
-  const c = subCache.get(subId);
-  if (c && Date.now() - c.at < 5 * 60 * 1000) return c.status;
-  try {
-    const r = await stripe("GET", "/v1/subscriptions/" + encodeURIComponent(subId), null);
-    const st = r.json && r.json.status ? r.json.status : "unknown";
-    subCache.set(subId, { at: Date.now(), status: st });
-    return st;
-  } catch (e) { return c ? c.status : "unknown"; }
-}
-const ACTIVE = new Set(["active", "trialing", "past_due"]);
+const { createVerifier, createCheckoutGate } = require("./licensing");
+const stripeGet = (p) => stripe("GET", p, null);
+const verifier = createVerifier({ stripeGet });
+// Checkout stays closed unless CHECKOUT_ENABLED=1 AND the key can read subscriptions.
+const checkoutGate = createCheckoutGate({ enabled: process.env.CHECKOUT_ENABLED === "1", stripeGet });
 
 const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -183,12 +176,9 @@ const server = http.createServer(async (req, res) => {
       const key = (u.searchParams.get("key") || "").trim().toUpperCase();
       const lic = loadLicenses()[key];
       if (!lic) return send(res, 200, JSON.stringify({ ok: false }), "application/json", true);
-      let ok = true;
-      if (lic.subscription) {
-        const st = await subStatus(lic.subscription);
-        ok = ACTIVE.has(st);
-      }
-      return send(res, 200, JSON.stringify({ ok, pro: ok }), "application/json", true);
+      const v = await verifier.verify(lic);
+      if (v.unavailable) return send(res, 503, JSON.stringify({ ok: false, unavailable: true }), "application/json", true);
+      return send(res, 200, JSON.stringify({ ok: v.ok, pro: v.ok }), "application/json", true);
     }
 
     if (p === "/api/license") {
@@ -201,8 +191,9 @@ const server = http.createServer(async (req, res) => {
       if (!paid) return send(res, 200, JSON.stringify({ paid: false }), "application/json", true);
       const email = (s.customer_details && s.customer_details.email) || s.customer_email || "";
       if (!email) return send(res, 200, JSON.stringify({ paid: true, error: "no email on session" }), "application/json", true);
-      const license = makeLicense(email);
       const sub = s.subscription && typeof s.subscription === "object" ? s.subscription.id : (typeof s.subscription === "string" ? s.subscription : null);
+      if (!sub) return send(res, 200, JSON.stringify({ paid: false }), "application/json", true);
+      const license = makeLicense(email);
       const all = loadLicenses();
       all[license] = { email, session: sid, subscription: sub, createdAt: new Date().toISOString() };
       saveLicenses(all);
@@ -210,9 +201,26 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (p === "/api/checkout" && req.method === "POST") {
-      // Do not charge new customers while subscription verification is unavailable.
-      return send(res, 503, JSON.stringify({ error: "Pro subscriptions are temporarily unavailable. The free extension remains available." }), "application/json", true);
-
+      const gate = await checkoutGate();
+      if (!gate.open) return send(res, 503, JSON.stringify({ error: "Pro subscriptions are temporarily unavailable. The free extension remains available." }), "application/json", true);
+      let body = "";
+      req.on("data", (c) => (body += c));
+      await new Promise((r) => req.on("end", r));
+      let src = "direct";
+      try { src = String(JSON.parse(body || "{}").src || "direct").slice(0, 80); } catch (e) {}
+      if (!PRICE_ID || !KEY) return send(res, 500, JSON.stringify({ error: "server not configured" }), "application/json", true);
+      const r = await stripe("POST", "/v1/checkout/sessions", {
+        mode: "subscription",
+        "line_items[0][price]": PRICE_ID,
+        "line_items[0][quantity]": "1",
+        success_url: BASE_URL + "/ok?session_id={CHECKOUT_SESSION_ID}",
+        cancel_url: BASE_URL + "/vpn-leak-guard?src=" + encodeURIComponent(src),
+        "metadata[src]": src,
+        "metadata[produit]": "vpn-leak-guard-pro",
+        "subscription_data[metadata][src]": src
+      });
+      if (r.status !== 200 || !r.json.url) return send(res, 500, JSON.stringify({ error: "checkout error" }), "application/json", true);
+      return send(res, 200, JSON.stringify({ url: r.json.url }), "application/json", true);
     }
 
     if (p === "/ok") return send(res, 200, OK_PAGE);
