@@ -12,7 +12,7 @@ One click tells you whether your VPN really hides your IP:
 - **Block WebRTC leaks** toggle (sets Chrome's `webRTCIPHandlingPolicy` to `disable_non_proxied_udp`).
 - **Home IP**: save your real IP once, and the guard can prove the VPN hides it.
 - **DNS leak test** (since 1.0.2): lists the DNS resolvers your browser really uses, through the public bash.ws test, and flags resolvers outside your VPN.
-- **VPN drop alerts**: background check, desktop notification when the public IP falls back to the home IP. Continuous watching is the **Pro** feature, [4.99 EUR/month on pay.hostpilote.com](https://pay.hostpilote.com/vpn-leak-guard?src=gh-readme-pro) (Stripe, cancel anytime); the leak test and the one-click WebRTC block stay free.
+- **VPN drop alerts**: the Pro feature checks your public IP in the background and can notify you if it falls back to your saved home IP. New Pro subscriptions are temporarily unavailable. The leak test and one-click WebRTC block remain free.
 - When a leak is found, the popup links to the vpnsmith.com VPN comparison (affiliate links, disclosed).
 
 Running your own WireGuard server? Our [WireGuard configuration pack](https://packs.vpnsmith.com/wireguard-config-pack?src=ext-readme-wireguard-pack) contains seven commented templates, including a Linux kill switch and an MTU example. It costs 4.90 EUR once.
