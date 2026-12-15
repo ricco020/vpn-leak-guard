@@ -13,7 +13,9 @@ One click tells you whether your VPN really hides your IP:
 - **Home IP**: save your real IP once, and the guard can prove the VPN hides it.
 - **DNS leak test** (since 1.0.2): lists the DNS resolvers your browser really uses, through the public bash.ws test, and flags resolvers outside your VPN.
 - **VPN drop alerts**: the Pro feature checks your public IP in the background and can notify you if it falls back to your saved home IP. New Pro subscriptions are temporarily unavailable. The leak test and one-click WebRTC block remain free.
-- When a leak is found, the popup links to the vpnsmith.com VPN comparison (affiliate links, disclosed).
+- The popup offers a Proton VPN affiliate link and a comparison of paid VPNs with a self-hosted server. We may earn a commission from affiliate links.
+
+Choosing how to protect your connection? [Compare a paid VPN with running your own server](https://www.vpnsmith.com/en/blog/self-hosted-vpn-vs-paid-vpn-2026?utm_source=github&utm_medium=readme&utm_campaign=vpn-leak-guard). The comparison contains affiliate links, which may earn us a commission.
 
 Running your own WireGuard server? Our [WireGuard configuration pack](https://packs.vpnsmith.com/wireguard-config-pack?src=ext-readme-wireguard-pack) contains seven commented templates, including a Linux kill switch and an MTU example. It costs 4.90 EUR once.
 
