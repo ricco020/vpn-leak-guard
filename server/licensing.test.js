@@ -1,5 +1,5 @@
 const test = require("node:test"), assert = require("node:assert");
-const { createVerifier, createCheckoutGate } = require("./licensing");
+const { createVerifier, createCheckoutGate, makeLicense } = require("./licensing");
 const mk = (state) => { let t = 1e9; const clock = () => t; return { adv: (ms) => (t += ms), clock, calls: [], state }; };
 
 test("cycle test: active -> canceled -> retrait Pro, sans facturation", async () => {
@@ -52,4 +52,14 @@ test("porte checkout: fermee par defaut, fermee sans droit, ouverte seulement fl
   assert.equal((await g()).open, false);
   status = 200; c.adv(61 * 1000);
   assert.equal((await g()).open, true);
+});
+
+test("same customer, different subscriptions: old checkout cannot overwrite new licence", () => {
+  const oldKey = makeLicense("secret", " User@Example.com ", "sub_old");
+  const newKey = makeLicense("secret", "user@example.com", "sub_new");
+  assert.notEqual(oldKey, newKey);
+  assert.equal(oldKey, makeLicense("secret", "user@example.com", "sub_old"));
+  const records = { [newKey]: { subscription: "sub_new" } };
+  records[oldKey] = { subscription: "sub_old" };
+  assert.equal(records[newKey].subscription, "sub_new");
 });

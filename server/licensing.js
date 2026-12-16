@@ -2,6 +2,15 @@
 // stripeGet(path) must resolve {status, json} and may throw on network errors.
 "use strict";
 
+const crypto = require("crypto");
+
+// Bind each issued key to its subscription, so replaying an older paid session
+// cannot replace the subscription backing a newer customer licence.
+function makeLicense(secret, email, subscription) {
+  const identity = JSON.stringify([String(email).toLowerCase().trim(), subscription]);
+  return "VLG-" + crypto.createHmac("sha256", secret).update(identity).digest("hex").slice(0, 20).toUpperCase();
+}
+
 const ACTIVE = new Set(["active", "trialing", "past_due"]);
 const OK_TTL = 5 * 60 * 1000;       // fresh successful status
 const FAIL_TTL = 30 * 1000;         // do not hammer Stripe after a failure
@@ -73,4 +82,4 @@ function createCheckoutGate({ enabled, stripeGet, now = Date.now, ttl = 60 * 100
   };
 }
 
-module.exports = { createVerifier, createCheckoutGate, ACTIVE };
+module.exports = { createVerifier, createCheckoutGate, makeLicense, ACTIVE };

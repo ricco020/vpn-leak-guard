@@ -1,7 +1,7 @@
 // VPN Leak Guard Pro - pay page + license verification (couloir ndd-extension, 01/12/2026).
 // Zero dependencies. Stripe Checkout sessions are created server-side (restricted key can
 // create products/prices/checkout sessions, NOT payment links). Licenses are HMAC keys bound
-// to the customer email; /api/verify checks the key AND the live Stripe subscription status.
+// to the customer email and subscription; /api/verify checks the key AND the live Stripe subscription status.
 // The extension never sees the Stripe key. CORS is open on /api/* so the popup/service worker
 // can call /api/verify without a host permission (keeps the install warning unchanged).
 const http = require("http");
@@ -80,11 +80,7 @@ function loadLicenses() {
 function saveLicenses(l) {
   fs.writeFileSync(path.join(DATA, "licenses.json"), JSON.stringify(l), { mode: 0o600 });
 }
-function makeLicense(email) {
-  return "VLG-" + crypto.createHmac("sha256", SECRET).update(String(email).toLowerCase().trim()).digest("hex").slice(0, 20).toUpperCase();
-}
-
-const { createVerifier, createCheckoutGate } = require("./licensing");
+const { createVerifier, createCheckoutGate, makeLicense } = require("./licensing");
 const stripeGet = (p) => stripe("GET", p, null);
 const verifier = createVerifier({ stripeGet });
 // Checkout stays closed unless CHECKOUT_ENABLED=1 AND the key can read subscriptions.
@@ -193,7 +189,7 @@ const server = http.createServer(async (req, res) => {
       if (!email) return send(res, 200, JSON.stringify({ paid: true, error: "no email on session" }), "application/json", true);
       const sub = s.subscription && typeof s.subscription === "object" ? s.subscription.id : (typeof s.subscription === "string" ? s.subscription : null);
       if (!sub) return send(res, 200, JSON.stringify({ paid: false }), "application/json", true);
-      const license = makeLicense(email);
+      const license = makeLicense(SECRET, email, sub);
       const all = loadLicenses();
       all[license] = { email, session: sid, subscription: sub, createdAt: new Date().toISOString() };
       saveLicenses(all);
