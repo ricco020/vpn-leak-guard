@@ -70,6 +70,11 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name !== ALARM) return;
+  // Recheck the cached subscription as it expires, even if the worker stays alive.
+  if (!(await isPaid())) {
+    await chrome.alarms.clear(ALARM);
+    return;
+  }
   const { homeIp, lastWatchIp = null, lastAlertAt = 0 } = await chrome.storage.local.get([
     "homeIp",
     "lastWatchIp",
