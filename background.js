@@ -65,7 +65,10 @@ chrome.runtime.onStartup.addListener(() => {
 });
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
-  if (changes.watchEnabled || changes.watchMinutes || changes.homeIp) applyWatchState();
+  // A renewed or newly activated licence must restart an already enabled watch.
+  // Ignore revocations here: the alarm handler clears the watch itself.
+  if (changes.watchEnabled || changes.watchMinutes || changes.homeIp ||
+      (changes.paidOk && changes.paidOk.newValue === true)) applyWatchState();
 });
 
 chrome.alarms.onAlarm.addListener(async (alarm) => {
