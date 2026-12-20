@@ -28,9 +28,9 @@ const VLG = {
       "https://www.vpnsmith.com/en/tools/wireguard-config-generator?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard",
     compare:
       "https://www.vpnsmith.com/en/blog/self-hosted-vpn-vs-paid-vpn-2026?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard&utm_content=leak-compare",
-    protonvpn: "https://go.getproton.me/aff_c?offer_id=26&aff_id=18294&aff_sub=vpnsmith&aff_sub2=ext-leak-guard&aff_sub3=popup-leak",
+    protonvpn: "https://www.anrdoezrs.net/click-101772413-15438560?sid=ext-leak-guard-popup-leak",
     // 1.0.11: same offer, shown on a clean result (no leak found).
-    protonvpnCalm: "https://go.getproton.me/aff_c?offer_id=26&aff_id=18294&aff_sub=vpnsmith&aff_sub2=ext-leak-guard&aff_sub3=popup-noleak",
+    protonvpnCalm: "https://www.anrdoezrs.net/click-101772413-15438560?sid=ext-leak-guard-popup-noleak",
     contabo: "https://www.tkqlhce.com/click-101772413-12454592?sid=ext-leak-guard-selfhost",
     site: "https://www.vpnsmith.com/?utm_source=chrome-extension&utm_medium=extension&utm_campaign=vpn-leak-guard",
     // 1.0.4: opened once, on first install only (never on update). The popup cannot
@@ -57,7 +57,7 @@ const VLG = {
     // 1.0.18: onboarding tab opened once on install (local page, no tracking call).
     proOnboarding: "https://pay.hostpilote.com/vpn-leak-guard?src=ext-leak-guard-onboarding",
     protonOnboarding:
-      "https://go.getproton.me/aff_c?offer_id=26&aff_id=18294&aff_sub=vpnsmith&aff_sub2=ext-leak-guard&aff_sub3=onboarding",
+      "https://www.anrdoezrs.net/click-101772413-15438560?sid=ext-leak-guard-onboard-vpn",
     contaboOnboarding: "https://www.tkqlhce.com/click-101772413-12454592?sid=ext-leak-guard-onboard",
     // 1.0.22: our own WireGuard config pack (4.90 EUR, Stripe on packs.vpnsmith.com),
     // for users who run or plan their own WireGuard server. Own src per placement.
