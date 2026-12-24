@@ -162,7 +162,7 @@ function send(res, code, body, type, cors) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const u = new URL(req.url, BASE_URL);
+  let u; try { u = new URL(req.url, BASE_URL); } catch (e) { return send(res, 400, "bad request", "text/plain"); }
   const p = u.pathname;
   if (req.method === "OPTIONS") return send(res, 204, "", "text/plain", true);
   try {
