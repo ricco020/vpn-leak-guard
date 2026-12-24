@@ -53,3 +53,7 @@ proof. If you build a WebRTC blocker, test the policy from a normal tab, never f
 Chrome and Chromium-based browsers only for now. In Firefox you can turn WebRTC off without an
 extension (`media.peerconnection.enabled` = `false` in `about:config`), then confirm with the
 [leak test](https://www.vpnsmith.com/en/tools/ip-leak-test?src=github&ref=gh-vpn-leak-guard).
+
+## License
+
+[MIT](LICENSE). The source of the free features and of the Pro check is in this repository.
