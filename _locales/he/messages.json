@@ -1,0 +1,11 @@
+{
+ "extName": {
+  "message": "VPN Leak Guard: WebRTC Leak Blocker, בדיקת דליפת DNS ו-IP"
+ },
+ "extDesc": {
+  "message": "בדיקת דליפה חינמית של WebRTC, DNS ו-IP בלחיצה אחת, חסימת WebRTC והתראה כשה-VPN מתנתק. ללא חשבון. הממשק באנגלית."
+ },
+ "actionTitle": {
+  "message": "VPN Leak Guard: הרצת בדיקת דליפה"
+ }
+}

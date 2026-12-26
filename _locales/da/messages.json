@@ -1,0 +1,11 @@
+{
+ "extName": {
+  "message": "VPN Leak Guard: WebRTC Leak Blocker, DNS- og IP-lækagetest"
+ },
+ "extDesc": {
+  "message": "Gratis WebRTC-, DNS- og IP-lækagetest med ét klik, WebRTC-blokering og advarsel, når VPN falder ud. Brugerflade på engelsk."
+ },
+ "actionTitle": {
+  "message": "VPN Leak Guard: kør en lækagetest"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "extName": {
+  "message": "VPN Leak Guard: WebRTC Leak Blocker, test de scurgere DNS și IP"
+ },
+ "extDesc": {
+  "message": "Test gratuit de scurgeri WebRTC, DNS și IP dintr-un clic, blocare WebRTC și alerte la căderea VPN. Fără cont. Interfață în engleză."
+ },
+ "actionTitle": {
+  "message": "VPN Leak Guard: rulează un test de scurgeri"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "extName": {
+  "message": "VPN Leak Guard: WebRTC Leak Blocker, ujian kebocoran DNS dan IP"
+ },
+ "extDesc": {
+  "message": "Ujian kebocoran WebRTC, DNS dan IP percuma sekali klik, sekatan WebRTC dan amaran apabila VPN terputus. Antara muka bahasa Inggeris."
+ },
+ "actionTitle": {
+  "message": "VPN Leak Guard: jalankan ujian kebocoran"
+ }
+}

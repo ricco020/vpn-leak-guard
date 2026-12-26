@@ -1,0 +1,11 @@
+{
+ "extName": {
+  "message": "VPN Leak Guard: WebRTC Leak Blocker, DNS- ja IP-vuototesti"
+ },
+ "extDesc": {
+  "message": "Ilmainen WebRTC-, DNS- ja IP-vuototesti yhdellä klikkauksella, WebRTC-esto ja hälytys VPN:n katketessa. Käyttöliittymä englanniksi."
+ },
+ "actionTitle": {
+  "message": "VPN Leak Guard: suorita vuototesti"
+ }
+}

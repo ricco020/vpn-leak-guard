@@ -1,0 +1,11 @@
+{
+ "extName": {
+  "message": "VPN Leak Guard: WebRTC Leak Blocker, DNS और IP लीक टेस्ट"
+ },
+ "extDesc": {
+  "message": "एक क्लिक में मुफ़्त WebRTC, DNS और IP लीक टेस्ट, WebRTC ब्लॉकिंग और VPN कटने पर अलर्ट। कोई अकाउंट नहीं। इंटरफ़ेस अंग्रेज़ी में है।"
+ },
+ "actionTitle": {
+  "message": "VPN Leak Guard: लीक टेस्ट चलाएँ"
+ }
+}
